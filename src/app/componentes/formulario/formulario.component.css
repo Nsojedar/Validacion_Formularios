@@ -1,0 +1,30 @@
+form {
+  display: flex;
+  flex-direction: column;
+  width: 400px;
+  margin: 20px auto;
+  gap: 10px;
+}
+
+input, select, textarea, button {
+  padding: 6px;
+  font-size: 14px;
+}
+
+.error {
+  color: red;
+  font-size: 12px;
+}
+
+button {
+  background-color: #2e7d32;
+  color: white;
+  border: none;
+  border-radius: 6px;
+  padding: 8px;
+  cursor: pointer;
+}
+
+button:disabled {
+  background-color: #ccc;
+}

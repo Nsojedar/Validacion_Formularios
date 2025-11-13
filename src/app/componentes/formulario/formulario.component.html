@@ -1,0 +1,69 @@
+<form [formGroup]="formulario" (ngSubmit)="enviarDatos()">
+
+  <label>Nombre completo:</label>
+  <input type="text" formControlName="nombre">
+  <div *ngIf="nombre?.invalid && nombre?.touched" class="error">
+    Nombre obligatorio (mínimo 3 caracteres).
+  </div>
+
+  <label>Número de cédula:</label>
+  <input type="text" formControlName="cedula">
+  <div *ngIf="cedula?.invalid && cedula?.touched" class="error">
+    Ingrese una cédula válida (10 dígitos).
+  </div>
+
+  <label>Fecha de nacimiento:</label>
+  <input type="date" formControlName="fechaNacimiento">
+  <div *ngIf="fechaNacimiento?.invalid && fechaNacimiento?.touched" class="error">
+    Seleccione una fecha válida.
+  </div>
+
+  <label>Correo electrónico:</label>
+  <input type="email" formControlName="correo">
+  <div *ngIf="correo?.invalid && correo?.touched" class="error">
+    Correo no válido.
+  </div>
+
+  <label>País de residencia:</label>
+  <select formControlName="pais">
+    <option value="">Seleccione...</option>
+    <option>Ecuador</option>
+    <option>Colombia</option>
+    <option>Perú</option>
+    <option>Chile</option>
+  </select>
+  <div *ngIf="pais?.invalid && pais?.touched" class="error">
+    Seleccione un país.
+  </div>
+
+  <label>Sexo:</label>
+  <div>
+    <input type="radio" formControlName="sexo" value="Masculino"> Masculino
+    <input type="radio" formControlName="sexo" value="Femenino"> Femenino
+  </div>
+  <div *ngIf="sexo?.invalid && sexo?.touched" class="error">
+    Seleccione su sexo.
+  </div>
+
+  <label>Biografía:</label>
+  <textarea rows="5" formControlName="biografia"></textarea>
+  <div *ngIf="biografia?.invalid && biografia?.touched" class="error">
+    La biografía debe tener entre 100 y 1000 caracteres.
+  </div>
+
+  <div>
+    <input type="checkbox" formControlName="terminos"> Acepto los términos y condiciones
+  </div>
+  <div *ngIf="terminos?.invalid && terminos?.touched" class="error">
+    Debe aceptar los términos.
+  </div>
+
+  <label>Captcha: ¿Cuánto es 3 + 5?</label>
+  <input type="number" formControlName="captcha">
+  <div *ngIf="captcha?.invalid && captcha?.touched" class="error">
+    Respuesta incorrecta.
+  </div>
+
+  <button type="submit" [disabled]="formulario.invalid">Enviar</button>
+</form>
+<p>formulario works!</p>
